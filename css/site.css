@@ -2257,3 +2257,46 @@ button.service.service--gradient { color: var(--snow); }
   .mvp-hero,
   .cs-hero { padding-top: var(--page-hero-top) !important; }
 }
+
+/* Cookie consent banner (js/tracking.js, 25 Nov). Dark panel bottom-left, sharp corners,
+   Decline and Accept styled the same (equal choice, as EU consent rules expect).
+   Bottom-left so it never covers the floating "Estimate my project" CTA on the right. */
+.consent {
+  position: fixed;
+  left: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  z-index: 10000;
+  width: min(380px, calc(100vw - 24px));
+  padding: 20px;
+  background: var(--void);
+  color: var(--snow);
+  border: 1px solid var(--rule-dark);
+  font-family: var(--body);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.consent.is-in { opacity: 1; transform: none; }
+.consent__label {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--snow-3);
+}
+.consent__text { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: var(--snow-2); }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.consent__btn {
+  appearance: none;
+  border: 1.5px solid var(--pop);
+  border-radius: 0;
+  background: transparent;
+  color: var(--snow);
+  font: 500 14px/1 var(--body);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.consent__btn:hover, .consent__btn:focus-visible { background: var(--snow); color: var(--void); outline: none; }
+@media (prefers-reduced-motion: reduce) { .consent { transition: none; transform: none; } }

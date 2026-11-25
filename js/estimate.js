@@ -185,9 +185,15 @@
   }
 
   /* ---------- navigation ---------- */
+  var stepsSeen = {};
   function show(n, dir) {
     idx = n;
     var s = screens[n];
+    // funnel drop-off in GA4: each screen counted once per visit
+    if (!stepsSeen[n] && window.copoTrack) {
+      stepsSeen[n] = true;
+      window.copoTrack.event("estimate_step", { step: n + 1, step_total: TOTAL });
+    }
     if (s.querySelector("#estSvcs")) { renderServices(); requestAnimationFrame(updateFade); }
     if (s.querySelector("#estTeam")) renderTeam();
     if (s.querySelector("#estLinksBox")) renderLinks();
@@ -331,6 +337,9 @@
       "Next step": isCall ? "Free discovery call (booking via Google Calendar)" : "Send an initial estimate by email"
     };
     answers().forEach(function (a) { payload[a[0]] = a[1]; });
+    // where the lead came from (ad, search, referral), see js/tracking.js
+    var T = window.copoTrack;
+    if (T) { var src = T.source(); for (var k in src) payload[k] = src[k]; }
 
     sending = true;
     btn.disabled = true;
@@ -344,7 +353,12 @@
     })
       .then(function (res) { return res.json().catch(function () { return null; }).then(function (d) { return { ok: res.ok, data: d }; }); })
       .then(function (r) {
-        if (r.ok && r.data && r.data.success) { done(name, isCall, sparse()); return; }
+        if (r.ok && r.data && r.data.success) {
+          if (T) T.lead(isCall ? "call_request" : "estimate_request",
+            T.leadValue({ cats: values("cats"), engagement: value("engagement"), timeline: value("timeline") }));
+          done(name, isCall, sparse());
+          return;
+        }
         console.error("[estimate] Web3Forms rejected the submission:", r);
         failed();
       })

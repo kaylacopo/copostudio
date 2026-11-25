@@ -106,6 +106,9 @@
         message: goalEl ? goalEl.value.trim() : "",
         discovery_call: callEl && callEl.checked ? "Yes, wants a free 30-minute discovery call" : "No"
       };
+      // where the lead came from (ad, search, referral), see js/tracking.js
+      var T = window.copoTrack;
+      if (T) { var src = T.source(); for (var k in src) payload[k] = src[k]; }
 
       setLoading(true);
 
@@ -123,6 +126,7 @@
         .then(function (r) {
           setLoading(false);
           if (r.ok && r.data && r.data.success) {
+            if (window.copoTrack) window.copoTrack.lead("contact_form");
             form.classList.add("is-sent");
             var heading = resultPanel.querySelector(".contact__result-h");
             if (heading && typeof heading.focus === "function") {
