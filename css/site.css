@@ -2258,45 +2258,115 @@ button.service.service--gradient { color: var(--snow); }
   .cs-hero { padding-top: var(--page-hero-top) !important; }
 }
 
-/* Cookie consent banner (js/tracking.js, 25 Nov). Dark panel bottom-left, sharp corners,
-   Decline and Accept styled the same (equal choice, as EU consent rules expect).
+/* Cookie consent banner (js/tracking.js, refined 26 Nov). Compact dark panel bottom-left,
+   sharp corners, existing tokens only. "Reject all" and "Accept all" are identical buttons
+   (equal prominence, as GDPR / AEPD guidance expects); "Manage preferences" is a quiet text
+   button that opens per-category switches and turns into "Save preferences".
    Bottom-left so it never covers the floating "Estimate my project" CTA on the right. */
 .consent {
   position: fixed;
-  left: clamp(12px, 2vw, 24px);
-  bottom: clamp(12px, 2vw, 24px);
+  left: clamp(12px, 1.6vw, 24px);
+  bottom: clamp(12px, 1.6vw, 24px);
   z-index: 10000;
-  width: min(380px, calc(100vw - 24px));
-  padding: 20px;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 16px 16px 12px;
   background: var(--void);
   color: var(--snow);
   border: 1px solid var(--rule-dark);
   font-family: var(--body);
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity .3s ease, transform .3s ease;
+  transform: translateY(6px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
 }
 .consent.is-in { opacity: 1; transform: none; }
-.consent__label {
-  margin: 0 0 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--snow-3);
+.consent__h {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--snow);
+  outline: none;
 }
-.consent__text { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: var(--snow-2); }
-.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.consent__text { margin: 0 0 14px; font-size: 12.5px; line-height: 1.5; color: var(--snow-2); }
+.consent__text a { color: var(--snow); text-decoration: underline; text-decoration-color: var(--pop); text-underline-offset: 3px; }
+.consent__text a:hover, .consent__text a:focus-visible { color: var(--pop); outline: none; }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .consent__btn {
   appearance: none;
-  border: 1.5px solid var(--pop);
+  border: 1px solid var(--pop);
   border-radius: 0;
   background: transparent;
   color: var(--snow);
-  font: 500 14px/1 var(--body);
-  padding: 12px 14px;
+  font: 500 13px/1 var(--body);
+  padding: 10px 12px;
   cursor: pointer;
-  transition: background .2s ease, color .2s ease;
+  transition: background .2s var(--ease), color .2s var(--ease);
 }
 .consent__btn:hover, .consent__btn:focus-visible { background: var(--snow); color: var(--void); outline: none; }
-@media (prefers-reduced-motion: reduce) { .consent { transition: none; transform: none; } }
+.consent__more {
+  display: block;
+  margin: 10px auto 0;
+  padding: 4px 2px;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--snow-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s var(--ease);
+}
+.consent__more:hover, .consent__more:focus-visible { color: var(--snow); outline: none; text-decoration: underline; text-decoration-color: var(--pop); text-underline-offset: 4px; }
+.consent.is-open .consent__more { color: var(--snow); }
+/* per-category switches */
+.consent__prefs { margin: 0 0 12px; border-top: 1px solid var(--rule-dark); }
+.consent__prefs[hidden] { display: none; }
+.consent__row { padding: 10px 0; border-bottom: 1px solid var(--rule-dark); }
+.consent__row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.consent__row-title { font-size: 13px; font-weight: 500; color: var(--snow); }
+.consent__row-desc { margin: 4px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--snow-3); max-width: 34ch; }
+.consent__switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--snow-3);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.consent__switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: var(--snow-2);
+  transition: transform .2s var(--ease), background .2s var(--ease);
+}
+.consent__switch:checked { background: var(--pop); border-color: var(--pop); }
+.consent__switch:checked::after { transform: translateX(14px); background: var(--snow); }
+.consent__switch:disabled { opacity: .45; cursor: default; }
+.consent__switch:focus-visible { outline: 1px solid var(--snow); outline-offset: 2px; }
+/* phones: full width along the bottom, still compact */
+@media (max-width: 560px) {
+  .consent { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 14px 14px 10px; }
+  .consent__text { margin-bottom: 12px; }
+  .consent__btn { padding: 11px 10px; }
+}
+/* footer: Cookie policy · Cookie preferences */
+.footer__legal a { color: inherit; transition: color .2s var(--ease); }
+.footer__legal a:hover, .footer__legal a:focus-visible { color: var(--snow); }
+@media (prefers-reduced-motion: reduce) { .consent, .consent__switch, .consent__switch::after { transition: none; } .consent { transform: none; } }
