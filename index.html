@@ -145,6 +145,85 @@
     .trusted-logos img[alt="Ventures"]       { height: 20px; }
     .trusted-logos img[alt="Octopus Energy"] { height: 19px; }
   }
+
+  /* ---- Showcase (Kayla, 27 Nov, v4): no heading, a zigzag gallery that must NOT look like the case studies:
+     big images bleeding off the page edge, minimal text (label, one headline, button), no numbers, no tags ---- */
+  body > section.showcase { padding-block: var(--section-pad); overflow: hidden; }
+  .sc-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+  .sc-row + .sc-row { margin-top: clamp(64px, 7vw, 120px); }
+  .sc-row__media { position: relative; margin: 0 0 0 calc(-1 * var(--shell-pad)); height: min(80svh, 760px); min-height: 360px; overflow: hidden; border-radius: 0; background: var(--paper-2); }
+  .sc-row--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  .sc-row--flip .sc-row__media { order: 2; margin: 0 calc(-1 * var(--shell-pad)) 0 0; }
+  .sc-row__media img, .sc-row__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sc-row__meta { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 1.6vw, 20px); }
+  .sc-row__label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); }
+  .sc-row__title { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.2vw, 52px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 8px; max-width: 16ch; }
+  .sc-row__desc { font-size: 16px; line-height: 1.5; color: var(--ink-3); margin: 0 0 8px; max-width: 38ch; }
+  .sc-collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; background: transparent !important; }
+  .sc-collage > * { min-height: 0; overflow: hidden; }
+  .sc-ph { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 24px; text-align: center; border: 1px dashed rgba(11,11,11,0.28); }
+  .sc-ph b { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pop); }
+  .sc-ph span { font-size: 13px; line-height: 1.45; max-width: 36ch; color: var(--ink-3); }
+  @media (max-width: 900px) {
+    .sc-row, .sc-row--flip { grid-template-columns: 1fr; gap: 24px; }
+    .sc-row__media, .sc-row--flip .sc-row__media { order: 0; margin: 0 calc(-1 * var(--shell-pad)); height: auto; min-height: 0; aspect-ratio: 4/3; }
+  }
+  /* brand (Kayla, 27 Nov, v7): frameless Qoala area (demo left, 3x3 koalas same size right), square logo boxes touching underneath */
+  .sc-qo { display: flex; flex-direction: column; gap: 0; padding: 0; background: #FFFFFF !important; }
+  .qf { position: relative; flex: 1 1 auto; min-height: 0; background: #FFFFFF; display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; padding: 0 5%; }
+  .qf__demo { position: relative; width: 100%; aspect-ratio: 1996 / 1426; border-radius: 10px; box-shadow: 0 22px 44px -18px rgba(40, 30, 10, .35), 0 0 0 1px rgba(0,0,0,.06); z-index: 2; margin-top: 4%; }
+  .sc-row__media .qf__demo video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+  .sc-row__media .qf__peep { position: absolute; left: 34%; bottom: 97%; width: 26%; height: auto; object-fit: contain; }
+  .qf__grid { width: 100%; aspect-ratio: 1996 / 1426; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); margin-top: 4%; }
+  .qk2 { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .sc-row__media .qk2 img { display: block; width: auto; height: auto; max-width: 78%; max-height: 84%; object-fit: contain; }
+  .sc-row__media .qk2 video { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.3); }
+  .sc-row__media .qk2--fit video { transform: scale(.85); }
+  .qo-logos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; flex: 0 0 32%; min-height: 0; }
+  .lg { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .lg__mark { flex: 0 0 40%; display: flex; align-items: center; justify-content: center; }
+  .sc-row__media .lg__mark img { display: block; width: auto; height: 20%; max-width: 76%; object-fit: contain; }
+  .lg__vis { position: relative; flex: 1; margin: 0; overflow: hidden; }
+  .sc-row__media .lg__vis img, .sc-row__media .lg__vis video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sc-row__media .lg__vis .lgv--fit { object-fit: contain; }
+  .lgv__moai { position: absolute; inset: 0; }
+  .sc-row__media .lgv__moai video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .sc-row__media .lgv__moai .lgv__rock { position: absolute; width: 26%; height: auto; object-fit: contain; animation: lg-float 5s ease-in-out infinite; }
+  .sc-row__media .lgv__moai .lgv__rock--a { left: 2%; top: 8%; }
+  .sc-row__media .lgv__moai .lgv__rock--b { right: 2%; bottom: 10%; width: 20%; animation-delay: -2.5s; }
+  @keyframes lg-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8%) rotate(6deg); } }
+  @media (prefers-reduced-motion: reduce) { .lgv__rock { animation: none !important; } }
+  /* logo sizes tuned so every mark reads at the same visual size */
+  .sc-row__media .lg-vs .lg__mark img { height: 17%; }
+  .sc-row__media .lg-ka .lg__mark img { height: 20%; }
+  .sc-row__media .lg-cu .lg__mark img { height: 17%; }
+  .sc-row__media .lg-oq .lg__mark img { height: 15%; filter: brightness(1.25); }
+  .sc-row__media .lg-mo .lg__mark img { height: 36%; }
+  .sc-row__media .lg-zo .lg__mark img { height: 66%; }
+  .sc-row__media .lg-copo .lg__mark img { height: 20%; }
+  .lg-vs { background: #0B0B0C; }
+  .lg-ka { background: #1A0B2E; }
+  .lg-cu { background: #1B0F3A; }
+  .lg-cu .lg__mark { background: url("assets/brand-cuanto-tile.jpg") center / 150% auto no-repeat; }
+  .lg-oq { background: linear-gradient(180deg, #060307, #1d1430); }
+  .lg-mo { background: #F4F1EB; }
+  .lg-zo { background: #FFF6E6; }
+  .lg-copo { background: #161616; }
+  /* 48-Hour MVP Sprint banner, under the showcase rows */
+  .mvp-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; margin-top: clamp(56px, 6vw, 96px); padding: clamp(20px, 2vw, 28px) clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule-light); }
+  .mvp-banner__tag { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 10px; }
+  .mvp-banner__copy { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+  /* case studies: heading straight into the work */
+  .work .work__intro { margin-bottom: 0; }
+  /* case studies: each project title sits clearly below the section heading (Kayla, 27 Nov) */
+  .work .project__title { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.05; }
+  /* testimonials, lighter (Kayla, 27 Nov): smaller red pull lines, smaller cards, fits the viewport */
+  .testimonials .t-card { padding: clamp(16px, 1.5vw, 22px); gap: 18px; }
+  .testimonials .t-card__pull { font-size: clamp(18px, 1.5vw, 22px) !important; line-height: 1.2 !important; margin: 0 0 10px; }
+  .testimonials .t-card--sm .t-card__pull { margin: 0; }
+  .testimonials .t-card__quote { font-size: 15px !important; line-height: 1.45; }
+  .testimonials .t-card--sm .t-card__quote { opacity: 0.6; }
+  .testimonials .t-card__portrait { max-height: 46svh; }
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -364,17 +443,66 @@
 </section>
 
 <!-- =========================================================
+     SHOWCASE (light) — no heading: one piece of work per row, image left, context right
+     ========================================================= -->
+<section class="light-skin showcase shell" id="showcase" data-screen-label="06 Showcase">
+  <article class="sc-row">
+    <!-- Moai Ventures (unlaunched): check with the client before this goes public -->
+    <figure class="sc-row__media"><img src="assets/showcase-web.jpg" alt="Moai Ventures website on a laptop with the Vest Self site behind, over a collage of more website projects" loading="lazy"></figure>
+    <div class="sc-row__meta">
+      <span class="sc-row__label">Websites</span>
+      <h3 class="sc-row__title">Your website is a reflection of what you offer<span style="color:var(--pop)">,</span> make sure it speaks quality<span style="color:var(--pop)">.</span></h3>
+      <a href="/estimate" class="btn btn-light">Estimate my website <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </article>
+
+  <article class="sc-row sc-row--flip">
+    <!-- brand (Kayla, 27 Nov, v6): ONE Qoala frame (English demo video + every koala floating together), then every other logo in one row -->
+    <figure class="sc-row__media sc-qo" aria-label="Qoala brand and mascot collection by Copo Studio, plus logos for Vest Self, Kalipso, Cuanto, OQTO X, Moai Ventures, a zoo and Copo Studio">
+      <div class="qf">
+        <div class="qf__demo"><video src="assets/qoala/demo.mp4" muted loop autoplay playsinline preload="metadata"></video><img class="qf__peep" src="assets/qoala/peeping.png" alt=""></div>
+        <div class="qf__grid"><div class="qk2"><img src="assets/qoala/easter.png" alt=""></div><div class="qk2"><video src="assets/qoala/waving.mp4" muted loop autoplay playsinline preload="metadata"></video></div><div class="qk2"><img src="assets/qoala/cupid.png" alt=""></div><div class="qk2 qk2--fit"><video src="assets/qoala/search.mp4" muted loop autoplay playsinline preload="metadata"></video></div><div class="qk2"><img src="assets/qoala/shopping.png" alt=""></div><div class="qk2"><video src="assets/qoala/cool.mp4" muted loop autoplay playsinline preload="metadata"></video></div><div class="qk2"><img src="assets/qoala/party-ill.png" alt=""></div><div class="qk2"><video src="assets/qoala/skate.mp4" muted loop autoplay playsinline preload="metadata"></video></div><div class="qk2"><video src="assets/qoala/valentine-anim.mp4" muted loop autoplay playsinline preload="metadata"></video></div></div>
+      </div>
+<div class="qo-logos"><div class="lg lg-vs"><div class="lg__mark"><img src="assets/brand-vestself.svg" alt="Vest Self"></div><div class="lg__vis"><img class="lgv__img lgv--fit" src="assets/brands/vestself-web.jpg" alt="Vest Self website"></div></div><div class="lg lg-ka"><div class="lg__mark"><img src="assets/brand-kalipso.svg" alt="Kalipso"></div><div class="lg__vis"><img class="lgv__img" src="assets/stands/risk-onsite-built-sm.jpg" alt="Kalipso stand at RISK" style="object-position:60% 50%"></div></div><div class="lg lg-cu"><div class="lg__mark" role="img" aria-label="Cuanto"></div><div class="lg__vis"><img class="lgv__img" src="assets/brands/cuanto-merch.jpg" alt="Cuanto cap and t-shirt" style="object-position:50% 30%"></div></div><div class="lg lg-oq"><div class="lg__mark"><img src="assets/brand-oqtox.png" alt="OQTO X"></div><div class="lg__vis"><video class="lgv__img lgv--fit" src="assets/brands/oqtox-live.mp4" muted loop autoplay playsinline preload="metadata"></video></div></div><div class="lg lg-mo"><div class="lg__mark"><img src="assets/brand-moai.svg" alt="Moai Ventures"></div><div class="lg__vis"><div class="lgv__moai"><video src="assets/brands/moai-turn.mp4" muted loop autoplay playsinline preload="metadata"></video><img class="lgv__rock lgv__rock--a" src="assets/brands/moai-rock-shard-a.png" alt=""><img class="lgv__rock lgv__rock--b" src="assets/brands/moai-rock-shard-b.png" alt=""></div></div></div><div class="lg lg-zo"><div class="lg__mark"><img src="assets/brand-zoo-full.svg" alt="Zoo"></div><div class="lg__vis"><img class="lgv__img" src="assets/brands/zoo-photo.jpg" alt="Zoo vet wearing the logo" style="object-position:50% 78%"></div></div><div class="lg lg-copo"><div class="lg__mark"><img src="assets/brand-copo-studio.png" alt="Copo Studio"></div><div class="lg__vis"><video class="lgv__img" src="assets/brands/copo-video.mp4" muted loop autoplay playsinline preload="metadata"></video></div></div></div>
+    </figure>
+    <div class="sc-row__meta">
+      <span class="sc-row__label">Brand &amp; graphics</span>
+      <h3 class="sc-row__title">A brand isn't just a logo<span style="color:var(--pop)">,</span> it's an entire identity that sells itself<span style="color:var(--pop)">.</span></h3>
+      <a href="/estimate" class="btn btn-light">Estimate my brand <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </article>
+
+  <article class="sc-row">
+    <figure class="sc-row__media" style="background:#0A0A0A;"><img src="assets/showcase-product.jpg" alt="Cuanto, Vest Self and MyPhi app screens on iPhones" loading="lazy"></figure>
+    <div class="sc-row__meta">
+      <span class="sc-row__label">Full product</span>
+      <h3 class="sc-row__title">It doesn't matter how great an idea is<span style="color:var(--pop)">,</span> it's good execution that counts<span style="color:var(--pop)">.</span></h3>
+      <a href="/estimate" class="btn btn-light">Estimate my full product <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </article>
+
+  <!-- 48-Hour MVP Sprint banner -->
+  <div class="mvp-banner">
+    <div>
+      <span class="mvp-banner__tag">48-Hour MVP Sprint · From €1,000</span>
+      <p class="mvp-banner__copy">Need something live fast<span style="color:var(--pop)">?</span> A simple, working version of your idea in 48 hours<span style="color:var(--pop)">.</span></p>
+    </div>
+    <a href="/48-hour-mvp" class="btn btn-light">See the sprint <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+</section>
+
+<!-- =========================================================
      6 — WORK (dark)  — sticky scroll reveals
      ========================================================= -->
 <section class="dark-skin work shell" id="work" data-screen-label="06 Work">
   <div class="section-head" style="text-align: left; align-items: flex-start;">
     <div style="text-align: left;">
       <span class="section-head__num" style="color:var(--snow-3);">(02)</span>
-      <span class="section-head__tag" style="color:var(--snow-2);">Selected Work</span>
+      <span class="section-head__tag" style="color:var(--snow-2);">Case studies</span>
     </div>
     <div class="work__intro" style="text-align: left; grid-template-columns: 1fr; gap: 24px;">
       <div>
-        <h2 class="display h-large" style="margin: 0;">Built like an agency<span style="color:var(--pop)">,</span><br>delivered like a partner<span class="accent" style="color:var(--pop)">.</span></h2>
+        <h2 class="display h-large" style="margin: 0;">Real results with real partners<span class="accent" style="color:var(--pop)">.</span></h2>
       </div>
       <div>
         <p class="body-l muted-dark" style="max-width: 56ch; margin:0 0 16px; font-size: 16px">Agency-level product thinking with the speed, ownership, and clarity of direct 1-on-1 partnership. I've worked across B2B, B2C and B2B2C, from AI platforms to fintech, health, energy and ecommerce, spanning 12 industries.</p>
@@ -488,12 +616,13 @@
 
   <div style="display:flex; justify-content:center; padding-top: 32px; border-top: 1px solid var(--rule-dark);">
     <a href="/projects" class="btn btn-ghost-dark">
-      Browse the full index
+      View all projects
       <span class="arrow">
         <svg viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L6 2M10 6L6 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
     </a>
   </div>
+
 </section>
 
 <!-- =========================================================
@@ -545,7 +674,7 @@
     </div>
     <div>
       <h2 class="display h-large" style="margin: 0 0 24px;">Built <em style="font-family:var(--display);font-style:italic;font-weight:400;">with</em> founders<span style="color:var(--pop)">,</span> not just for them<span class="accent" style="color:var(--pop)">.</span></h2>
-      <p class="body-l muted-light" style="max-width: 54ch; margin:0; font-size: 16px">Some founders want close collaboration, others need someone to move independently. I work both ways.</p>
+      <p class="body-l muted-light" style="max-width: 54ch; margin:0; font-size: 16px">Some founders want close collaboration, others need someone to move independently. I work towards the needs of the project.</p>
     </div>
   </div>
 
@@ -565,7 +694,10 @@
         </div>
       </article>
       <article class="t-card t-card--sm" style="border-radius: 12px 12px 12px 0px;">
-        <p class="t-card__quote">"Kayla has done a fantastic job. We reached a very good level of quality, it looks really good."</p>
+        <div>
+          <p class="t-card__pull">"Kayla has done a fantastic job."</p>
+          <p class="t-card__quote">"We reached a very good level of quality, it looks really good."</p>
+        </div>
         <div class="t-card__org">
           <div class="t-card__org-logo"><img src="assets/testimonial-kalipso.png" alt="Kalipso logo"></div>
           <div>
@@ -585,7 +717,7 @@
             <p class="t-card__org-role">CTO, PromptShop</p>
           </div>
         </div>
-        <p class="t-card__quote">"Yep, this is an improvement for sure."</p>
+        <p class="t-card__pull">"Yep, this is an improvement for sure."</p>
       </article>
       <article class="t-card" style="border-radius: 12px 12px 0px 1px;">
         <div class="t-card__person">
@@ -656,7 +788,7 @@
     <div class="about__images">
       <div class="media-placeholder has-img"><img src="assets/about-team.jpg" alt="Kayla presenting with the MVST team in the studio"></div>
       <div class="media-placeholder has-img"><img src="assets/about-websummit.jpg" alt="Kayla at Web Summit"></div>
-      <div class="media-placeholder has-img" style="background:#000;"><img src="assets/about-logo.png" alt="Copo Studio logo" style="object-fit: contain; padding: 14%;"></div>
+      <div class="media-placeholder has-img"><img src="assets/about-founders-event.jpg" alt="Kayla talking with founders at a Founders &amp; Investors event" style="object-fit: cover; width: 100%; height: 100%;"></div>
     </div>
   </div>
 </section>

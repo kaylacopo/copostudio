@@ -2370,3 +2370,28 @@ button.service.service--gradient { color: var(--snow); }
 .footer__legal a { color: inherit; transition: color .2s var(--ease); }
 .footer__legal a:hover, .footer__legal a:focus-visible { color: var(--snow); }
 @media (prefers-reduced-motion: reduce) { .consent, .consent__switch, .consent__switch::after { transition: none; } .consent { transform: none; } }
+
+/* ==========================================================================
+   FLOATING CTA (19 Nov): the 3D logo orb is hidden for now; once you scroll past
+   the hero, "Estimate my project" floats bottom-right on its own (desktop + phone).
+   To bring the logo back, delete this block.
+   ========================================================================== */
+.hero-orb__img { display: none !important; }
+.hero-orb.is-pinned {
+  width: auto !important;
+  height: auto !important;
+  filter: none;
+}
+.hero-orb.is-pinned:hover { transform: none; }
+.hero-orb.is-pinned .btn-wrap {
+  position: static !important;
+  transform: none !important;
+  display: inline-flex !important;
+}
+.hero-orb.is-pinned:hover .btn-wrap { transform: translateY(-3px) !important; }
+@media (max-width: 900px) {
+  .hero-orb.is-pinned { bottom: 18px !important; right: 18px !important; }
+}
+
+/* Projects header: same two-line heading width as Services / Pricing (20 Nov) */
+@media (min-width: 769px) { .projects-hero__h { max-width: 24ch !important; text-wrap: balance; } }

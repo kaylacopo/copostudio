@@ -54,7 +54,7 @@
       base: 500,                 // anything else (print, graphics, small brand work)
       contact_form: 1000,        // short form: no detail, so a middling guess
       ongoing: 3000,             // "Ongoing monthly product partnership"
-      express: 7500,             // development + "As soon as possible" = 48-Hour MVP
+      express: 1000,             // development + "As soon as possible" = 48-Hour MVP Sprint (from €1,000; development leads still score 6000 via Math.max)
       categories: {              // highest picked area wins
         "development": 6000,
         "ux-ui": 3000,
