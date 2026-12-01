@@ -35,6 +35,11 @@
       "source": "/services/exhibition-stand-design",
       "destination": "/services/event-design",
       "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/48-hour-mvp",
+      "permanent": false
     }
   ]
 }
