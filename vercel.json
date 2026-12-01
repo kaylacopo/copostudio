@@ -3,6 +3,15 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/services/event-design",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+        }
+      ]
+    },
+    {
       "source": "/services/exhibition-stand-design",
       "headers": [
         {
@@ -19,6 +28,13 @@
           "value": "noindex, noimageindex"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/services/exhibition-stand-design",
+      "destination": "/services/event-design",
+      "permanent": false
     }
   ]
 }
