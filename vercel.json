@@ -38,7 +38,7 @@
     },
     {
       "source": "/pricing",
-      "destination": "/48-hour-mvp",
+      "destination": "/",
       "permanent": false
     }
   ]
