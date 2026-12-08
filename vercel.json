@@ -32,6 +32,31 @@
       "source": "/services/event-design",
       "destination": "/services/events",
       "permanent": true
+    },
+    {
+      "source": "/services/product-strategy",
+      "destination": "/services#product-strategy",
+      "permanent": false
+    },
+    {
+      "source": "/services/ux-ui-design",
+      "destination": "/services#ux-ui",
+      "permanent": false
+    },
+    {
+      "source": "/services/web-design",
+      "destination": "/services#web-conversion",
+      "permanent": false
+    },
+    {
+      "source": "/services/graphic-design",
+      "destination": "/services#graphic-design",
+      "permanent": false
+    },
+    {
+      "source": "/services/development",
+      "destination": "/services#development",
+      "permanent": false
     }
   ]
 }
