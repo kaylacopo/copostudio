@@ -2395,3 +2395,21 @@ button.service.service--gradient { color: var(--snow); }
 
 /* Projects header: same two-line heading width as Services / Pricing (20 Nov) */
 @media (min-width: 769px) { .projects-hero__h { max-width: 24ch !important; text-wrap: balance; } }
+
+/* Service category cards: compact on desktop (8 Dec 2026), same type, less empty height */
+@media (min-width: 901px) {
+  .service-grid--8 .service { min-height: 0; padding-block: clamp(22px, 2vw, 30px); }
+  .service-grid--8 .service__head { margin-bottom: clamp(18px, 1.8vw, 26px); }
+  .service-grid--8 .service__title { margin-bottom: 10px; }
+  .service-grid--8 .service__more { margin-top: 16px; }
+}
+
+/* ==========================================================================
+   Highlighted word in page headings (frosted box + red corner ticks)
+   ========================================================================== */
+.fx-word { display: inline-block; position: relative; color: var(--snow, #F1EEE7); padding: .1em .26em .16em; margin: -.1em .04em -.16em 0; background: var(--fx, url(/assets/fx/frost-brand.jpg)) center / cover no-repeat; line-height: .98; vertical-align: baseline; transition: background-position 1.6s ease; }
+.fx-word::after { content: ""; position: absolute; right: -1px; top: -1px; width: .22em; height: .22em; border-top: 2px solid var(--pop); border-right: 2px solid var(--pop); }
+.fx-word::before { content: ""; position: absolute; left: -1px; bottom: -1px; width: .22em; height: .22em; border-bottom: 2px solid var(--pop); border-left: 2px solid var(--pop); }
+.fx-word:hover { background-position: 80% 40%; }
+h1:has(.fx-word) { line-height: 1.2 !important; }
+@media (min-width: 769px) { h1:has(.fx-word) { line-height: 1.14 !important; } }

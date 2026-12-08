@@ -209,6 +209,19 @@
   .lg-mo { background: #F4F1EB; }
   .lg-zo { background: #FFF6E6; }
   .lg-copo { background: #161616; }
+  /* Events & merch row (Kayla, 7 Dec): stand photo big, three merch tiles down the side */
+  .sc-row__media.sc-me { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; background: transparent; }
+  .sc-me__main { grid-row: 1 / 4; overflow: hidden; }
+  .sc-me__tile { overflow: hidden; background: var(--paper-2); }
+  .sc-row__media.sc-me .sc-me__main img { object-position: 30% 55%; }
+  @media (max-width: 900px) { .sc-row__media.sc-me { aspect-ratio: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; } .sc-me__main { grid-row: auto; grid-column: 1 / 4; aspect-ratio: 4 / 3; } .sc-me__tile { aspect-ratio: 1; } }
+  /* service cards: "See more" pinned to the bottom, each card opens its own landing page (Kayla, 7 Dec) */
+  .service__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+  .service__more .arrow svg { width: 10px; height: 10px; transition: transform .3s var(--ease); }
+  .service:hover .service__more { color: var(--pop); }
+  .service:hover .service__more .arrow svg { transform: translate(2px, -2px); }
+  .service--gradient .service__more, .service--gradient:hover .service__more { color: var(--snow); }
+  .service--dark .service__more { color: var(--snow-2); }
   /* 48-Hour MVP Sprint banner, under the showcase rows */
   .mvp-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; margin-top: clamp(56px, 6vw, 96px); padding: clamp(20px, 2vw, 28px) clamp(20px, 2.4vw, 32px); border: 1px solid var(--rule-light); }
   .mvp-banner__tag { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 10px; }
@@ -343,17 +356,18 @@
 
   <!-- categories mirror js/services-data.js — update both together -->
   <div class="service-grid service-grid--8">
-    <a class="service service--gradient" href="/services#product-strategy">
+    <a class="service service--gradient" href="/services/product-strategy">
       <div>
         <div class="service__head">
           <p class="service__num">(01)</p>
           <svg class="service__icon" style="opacity: 0.6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="18" height="22" rx="1.5"/><rect x="12" y="3" width="8" height="5" rx="1"/><path d="M11 14h10M11 18h10M11 22h6"/></svg>
         </div>
         <h3 class="service__title">Product Strategy</h3>
-        <p class="service__desc">Business, product, brand, marketing, investor and user research strategy.</p>
+        <p class="service__desc">Business, product, brand and investor strategy, user research and pitch decks.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#ux-ui">
+    <a class="service" href="/services/ux-ui-design">
       <div>
         <div class="service__head">
           <p class="service__num">(02)</p>
@@ -362,8 +376,9 @@
         <h3 class="service__title">UX/UI Design</h3>
         <p class="service__desc">Mobile apps, web apps, product redesigns, interactive prototypes and demos.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#web-conversion">
+    <a class="service" href="/services/web-design">
       <div>
         <div class="service__head">
           <p class="service__num">(03)</p>
@@ -372,8 +387,9 @@
         <h3 class="service__title">Web &amp; Conversion</h3>
         <p class="service__desc">Websites, landing pages, redesigns, conversion audits, features and integrations.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#brand-identity">
+    <a class="service" href="/services/brand-identity">
       <div>
         <div class="service__head">
           <p class="service__num">(04)</p>
@@ -382,8 +398,9 @@
         <h3 class="service__title">Brand Identity</h3>
         <p class="service__desc">Visual foundations, logos, brand refreshes, naming, brand audits and brand &amp; UI guidelines.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#graphic-design">
+    <a class="service" href="/services/graphic-design">
       <div>
         <div class="service__head">
           <p class="service__num">(05)</p>
@@ -392,8 +409,9 @@
         <h3 class="service__title">Graphic Design</h3>
         <p class="service__desc">Illustration, print, motion, video, infographics, presentations, packaging and editorial.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#launch-marketing">
+    <a class="service" href="/services/social-media">
       <div>
         <div class="service__head">
           <p class="service__num">(06)</p>
@@ -402,8 +420,9 @@
         <h3 class="service__title">Launch &amp; Marketing</h3>
         <p class="service__desc">App Store assets, social content, ads, email templates, copywriting and campaign direction.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service service--dark" href="/services#development">
+    <a class="service service--dark" href="/services/development">
       <div>
         <div class="service__head">
           <p class="service__num">(07)</p>
@@ -412,16 +431,18 @@
         <h3 class="service__title">Development Services</h3>
         <p class="service__desc">AI-assisted development of websites, web apps, mobile app MVPs and working prototypes.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
-    <a class="service" href="/services#business-events">
+    <a class="service" href="/services/events">
       <div>
         <div class="service__head">
           <p class="service__num">(08)</p>
           <svg class="service__icon" style="opacity: 0.6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="24" height="15" rx="1"/><path d="M9 15l4-4 3 3 6-6"/><path d="M16 20v4M11 29l5-5 5 5"/></svg>
         </div>
-        <h3 class="service__title">Business &amp; Events</h3>
-        <p class="service__desc">Product advisory, pitch decks, stands, activations, merch and production.</p>
+        <h3 class="service__title">Events &amp; Merch</h3>
+        <p class="service__desc">Exhibition stands, signage, props, activations, merch and production.</p>
       </div>
+      <span class="service__more">See more <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </a>
   </div>
 
@@ -477,6 +498,21 @@
       <span class="sc-row__label">Full product</span>
       <h3 class="sc-row__title">It doesn't matter how great an idea is<span style="color:var(--pop)">,</span> it's good execution that counts<span style="color:var(--pop)">.</span></h3>
       <a href="/estimate" class="btn btn-light">Estimate my full product <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </article>
+
+  <article class="sc-row sc-row--flip">
+    <!-- Events & merch (Kayla, 7 Dec): FinTech Connect stand + merch around it, one CTA -->
+    <figure class="sc-row__media sc-me" aria-label="Kalipso stand at FinTech Connect, the Vest Self team tee, Cuanto cap and tee, and Kalipso sleep masks and boxers">
+      <div class="sc-me__main"><img src="assets/stands/fintech-onsite.jpg" alt="Kalipso exhibition stand at FinTech Connect, designed by Copo Studio" loading="lazy"></div>
+      <div class="sc-me__tile"><img src="assets/services/highlight-graphic.jpg" alt="Vest Self team tee with the receipt print" loading="lazy" style="object-position:50% 35%"></div>
+      <div class="sc-me__tile"><img src="assets/stands/merch-cuanto.jpg" alt="Cuanto cap and tee" loading="lazy" style="object-position:50% 25%"></div>
+      <div class="sc-me__tile"><img src="assets/stands/merch-kalipso.jpg" alt="Kalipso sleep masks and boxers" loading="lazy"></div>
+    </figure>
+    <div class="sc-row__meta">
+      <span class="sc-row__label">Events &amp; merch</span>
+      <h3 class="sc-row__title">Being great isn't enough<span style="color:var(--pop)">,</span> people need to see it<span style="color:var(--pop)">.</span></h3>
+      <a href="/estimate" class="btn btn-light">Estimate my event <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </article>
 

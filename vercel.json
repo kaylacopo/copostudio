@@ -3,29 +3,11 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/services/event-design",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
-        }
-      ]
-    },
-    {
       "source": "/services/exhibition-stand-design",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
-        }
-      ]
-    },
-    {
-      "source": "/assets/stands/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, noimageindex"
         }
       ]
     }
@@ -33,13 +15,23 @@
   "redirects": [
     {
       "source": "/services/exhibition-stand-design",
-      "destination": "/services/event-design",
+      "destination": "/services/events",
       "permanent": false
     },
     {
       "source": "/pricing",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/social-media",
+      "destination": "/services/social-media",
+      "permanent": true
+    },
+    {
+      "source": "/services/event-design",
+      "destination": "/services/events",
+      "permanent": true
     }
   ]
 }

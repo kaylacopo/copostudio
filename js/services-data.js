@@ -24,7 +24,7 @@ window.COPO_SERVICES = {
   categories: [
     {
       id: 'product-strategy', num: '01', title: 'Product Strategy',
-      desc: 'Business, product, brand, marketing, investor and user research strategy.',
+      desc: 'Business, product, brand and investor strategy, user research and pitch decks.',
       icon: '<rect x="7" y="6" width="18" height="22" rx="1.5"/><rect x="12" y="3" width="8" height="5" rx="1"/><path d="M11 14h10M11 18h10M11 22h6"/>'
     },
     {
@@ -59,8 +59,8 @@ window.COPO_SERVICES = {
       icon: '<path d="M16 2c5 3 8 8 8 14v6l-4-3h-8l-4 3v-6c0-6 3-11 8-14z"/><circle cx="16" cy="13" r="2.5"/><path d="M12 25l-2 5 4-2M20 25l2 5-4-2"/>'
     },
     {
-      id: 'business-events', num: '08', title: 'Business & Events',
-      desc: 'Product advisory, pitch decks, stands, activations, merch and production.',
+      id: 'business-events', num: '08', title: 'Events & Merch',
+      desc: 'Exhibition stands, signage, props, activations, merch and production.',
       icon: '<rect x="4" y="5" width="24" height="15" rx="1"/><path d="M9 15l4-4 3 3 6-6"/><path d="M16 20v4M11 29l5-5 5 5"/>'
     }
   ],
@@ -95,7 +95,7 @@ window.COPO_SERVICES = {
     },
     {
       id: 'investor-strategy', title: 'Investor Strategy', subtitle: 'How will we fundraise?',
-      categories: ['product-strategy', 'business-events'],
+      categories: ['product-strategy'],
       summary: 'Investor fit, fundraising approach, meeting preparation and investor FAQs. Specialist support may be provided through a trusted partner.',
       keywords: ['fundraising', 'investors', 'seed', 'pre-seed', 'vc', 'investor meetings']
     },
@@ -355,17 +355,17 @@ window.COPO_SERVICES = {
       keywords: ['maintenance', 'updates', 'fixes', 'bugs', 'content changes', 'support']
     },
 
-    /* ---------- 08 Business & Events (6) ---------- */
+    /* ---------- 08 Events & Merch (4); advisory + pitch decks now live under 01 Product Strategy (Kayla, 7 Dec) ---------- */
     {
       id: 'product-advisory', title: 'Product Advisory',
-      categories: ['business-events', 'product-strategy'],
+      categories: ['product-strategy'],
       summary: 'One-hour, one-to-one consultation for early-stage founders covering idea validation, product direction, MVP priorities, launch preparation and next steps. Includes preliminary review of materials supplied before the call. Full product audits and additional deliverables excluded.',
       keywords: ['consultation', 'advice', 'call', 'session', 'mentoring', 'founder', 'validate', 'idea']
     },
     {
       id: 'investor-pitch-decks', title: 'Investor Pitch Decks',
       img: 'assets/services/investor-pitch-decks.jpg',
-      categories: ['business-events'],
+      categories: ['product-strategy'],
       summary: 'Investor-focused pitch decks combining fundraising storytelling, content structure and presentation design, including the opportunity, market, product, business model and traction.',
       keywords: ['pitch deck', 'investor deck', 'fundraising', 'seed', 'presentation', 'slides']
     },
