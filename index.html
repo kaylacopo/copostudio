@@ -182,8 +182,16 @@
   }
   /* mobile: ease down the heading + trusted-by sentence */
   @media (max-width: 768px) {
-    .hero__h { font-size: clamp(28px, 8.3vw, 58px) !important; }
+    .hero__h { /* largest size that keeps the sentence on four lines */ font-size: calc(min(100vw - 40px, 92vw) * 0.103) !important; line-height: 0.98 !important; text-wrap: wrap !important; }
+    .hero__h br { display: none; }
     .hero__meta .muted-dark { font-size: 13px !important; }
+  }
+  /* short phone screens: slightly smaller logo so it sits between the menu and the headline */
+  @media (max-width: 768px) and (max-height: 700px) {
+    .hero { background:
+        linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,0.6) 54%, var(--void) 70%),
+        url("assets/hero-bg-mobile.png") left 50% top calc(50% - 4px) / 108% auto no-repeat,
+        var(--void) !important; }
   }
   /* trusted-by logos: optically balanced (equal visual weight) + premium spacing */
   .trusted-logos { gap: 30px !important; }
@@ -264,12 +272,6 @@
   .lg-mo { background: #F4F1EB; }
   .lg-zo { background: #FFF6E6; }
   .lg-copo { background: #161616; }
-  /* Events & merch row (Kayla, 7 Dec): stand photo big, three merch tiles down the side */
-  .sc-row__media.sc-me { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; background: transparent; }
-  .sc-me__main { grid-row: 1 / 4; overflow: hidden; }
-  .sc-me__tile { overflow: hidden; background: var(--paper-2); }
-  .sc-row__media.sc-me .sc-me__main img { object-position: 30% 55%; }
-  @media (max-width: 900px) { .sc-row__media.sc-me { aspect-ratio: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; } .sc-me__main { grid-row: auto; grid-column: 1 / 4; aspect-ratio: 4 / 3; } .sc-me__tile { aspect-ratio: 1; } }
   /* service cards: "See more" pinned to the bottom, each card opens its own landing page (Kayla, 7 Dec) */
   .service__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
   .service__more .arrow svg { width: 10px; height: 10px; transition: transform .3s var(--ease); }
@@ -575,13 +577,8 @@
   </article>
 
   <article class="sc-row sc-row--flip">
-    <!-- Events & merch (Kayla, 7 Dec): FinTech Connect stand + merch around it, one CTA -->
-    <figure class="sc-row__media sc-me" aria-label="Kalipso stand at FinTech Connect, the Vest Self team tee, Cuanto cap and tee, and Kalipso sleep masks and boxers">
-      <div class="sc-me__main"><img src="assets/stands/fintech-onsite.jpg" alt="Kalipso exhibition stand at FinTech Connect, designed by Copo Studio" loading="lazy"></div>
-      <div class="sc-me__tile"><img src="assets/services/highlight-graphic.jpg" alt="Vest Self team tee with the receipt print" loading="lazy" style="object-position:50% 35%"></div>
-      <div class="sc-me__tile"><img src="assets/stands/merch-cuanto.jpg" alt="Cuanto cap and tee" loading="lazy" style="object-position:50% 25%"></div>
-      <div class="sc-me__tile"><img src="assets/stands/merch-kalipso.jpg" alt="Kalipso sleep masks and boxers" loading="lazy"></div>
-    </figure>
+    <!-- Events & merch: stand photo only (Kayla, 29 Dec) -->
+    <figure class="sc-row__media"><img src="assets/stands/fintech-onsite.jpg" alt="Kalipso exhibition stand at FinTech Connect, designed by Copo Studio" loading="lazy"></figure>
     <div class="sc-row__meta">
       <span class="sc-row__label">Events &amp; merch</span>
       <h3 class="sc-row__title">Being great isn't enough<span style="color:var(--pop)">,</span> people need to see it<span style="color:var(--pop)">.</span></h3>
