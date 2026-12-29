@@ -165,20 +165,20 @@
     .hero__main { padding-top: 16px; padding-bottom: 24px; }
   }
   @media (min-width: 901px) { .hero .hero__meta { grid-template-columns: minmax(0, 1.2fr) auto; justify-content: space-between; } }
-  /* phones: same panel, answers two by two */
+  /* phones: the hero keeps its original artwork and spacing (site.css); the question is moved out of the
+     hero into its own section right below it (script after the hero) */
   @media (max-width: 768px) {
-    .hero .hero__headline { padding-top: 150px; padding-bottom: 24px; }
-    .hero-ask { padding: 18px 16px 16px; }
-    .hero-ask__h { font-size: 20px; margin-bottom: 12px; }
-    .hero-ask__list { margin-bottom: 16px; }
-    .hero-ask__row > span { font-size: 15px; }
-    /* fade the artwork behind the headline so it stays readable */
-    .hero {
-      background:
-        linear-gradient(180deg, rgba(10,10,10,0) 14%, rgba(10,10,10,0.62) 32%, rgba(10,10,10,0.84) 44%, var(--void) 60%),
-        url("assets/hero-bg-mobile.png") left 50% top -70px / 112% auto no-repeat,
-        var(--void) !important;
-    }
+    .hero .hero__headline { padding-top: 72px; padding-bottom: 14px; }
+    .hero-ask { margin: -1px 0 0; max-width: none; padding: 20px var(--shell-pad) 56px; border: 0; background: var(--void); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .hero-ask__h { font-size: 28px; line-height: 1.05; margin-bottom: 24px; }
+    .hero-ask__list { display: block; margin-bottom: 28px; }
+    .hero-ask__row > span { min-height: 56px; font-size: 18px; }
+    .hero-ask__row:nth-last-child(2) { border-bottom: 0; }
+    .hero-ask__row input + span::after { width: 16px; height: 16px; }
+    .hero-ask .btn { min-height: 52px; font-size: 16px; }
+    /* the floating button would cover the answers, so it steps aside while the question is on screen */
+    .hero-orb { transition: opacity .3s var(--ease); }
+    .hero-orb.is-aside { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
   }
   /* mobile: ease down the heading + trusted-by sentence */
   @media (max-width: 768px) {
@@ -371,6 +371,21 @@
     </div>
   </div>
 </section>
+
+<!-- phones: the enquiry question sits below the hero as its own section; wider screens keep it over the artwork -->
+<script>
+(function () {
+  var hero = document.getElementById('top'), ask = hero.querySelector('.hero-ask'), main = hero.querySelector('.hero__main');
+  var mq = window.matchMedia('(max-width: 768px)');
+  function place() { if (mq.matches) hero.after(ask); else main.appendChild(ask); }
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+  var orb = document.getElementById('heroOrb');
+  if (orb && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { orb.classList.toggle('is-aside', e[e.length - 1].isIntersecting); }).observe(ask);
+  }
+})();
+</script>
 
 <!-- hero → stats interstitial video (replaces the old spacer) -->
 <div class="hero-video" data-hero-video style="width:100%;background:#000;line-height:0;font-size:0;">
