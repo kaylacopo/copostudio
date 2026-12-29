@@ -125,6 +125,32 @@
   @media (max-width: 768px) { body > section.deliverables.shell:not(.hero) { padding-bottom: 56px !important; } }
   /* keep the trusted-by logos on one line: let their column size to content on desktop */
   @media (min-width: 901px) { .hero__meta { grid-template-columns: 1.2fr auto 1fr; } }
+  /* first question of the enquiry form, right under the headline */
+  .hero-ask { position: relative; z-index: 6; padding-bottom: clamp(24px, 4vh, 44px); }
+  .hero-ask__h { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); letter-spacing: -0.02em; line-height: 1.15; color: var(--snow); margin: 0 0 14px; }
+  .hero-ask__chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 760px; margin-bottom: 18px; }
+  .hero-ask__chip { position: relative; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; }
+  .hero-ask__chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .hero-ask__chip > span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 10px 16px; border: 1px solid rgba(241, 238, 231, 0.32); background: rgba(10, 10, 10, 0.7); font-family: var(--body); font-size: 15px; color: var(--snow); transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease); }
+  .hero-ask__chip:hover > span { border-color: var(--snow); }
+  .hero-ask__chip input:checked + span { background: var(--snow); border-color: var(--snow); color: var(--ink); }
+  .hero-ask__chip input:checked + span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pop); }
+  .hero-ask__chip input:focus-visible + span, .hero-ask__any:focus-visible > span { outline: 2px solid var(--pop); outline-offset: 2px; }
+  .hero-ask__any > span { border-style: dashed; }
+  .hero .hero__headline { padding-top: clamp(24px, 5vh, 90px); padding-bottom: clamp(20px, 3vh, 36px); }
+  @media (min-width: 901px) { .hero .hero__meta { grid-template-columns: minmax(0, 1.2fr) auto; justify-content: space-between; } }
+  @media (max-width: 768px) {
+    .hero-ask__chip > span { font-size: 14px; padding: 9px 13px; }
+    .hero-ask__h { font-size: 18px; }
+    .hero .hero__headline { padding-top: 72px; padding-bottom: 18px; }
+    /* the form makes the text taller: lift the artwork and fade it sooner so the headline and question stay readable */
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0) 12%, rgba(10,10,10,0.6) 26%, rgba(10,10,10,0.82) 40%, var(--void) 54%),
+        url("assets/hero-bg-mobile.png") left 50% top -70px / 112% auto no-repeat,
+        var(--void) !important;
+    }
+  }
   /* mobile: ease down the heading + trusted-by sentence */
   @media (max-width: 768px) {
     .hero__h { font-size: clamp(28px, 8.3vw, 58px) !important; }
@@ -261,9 +287,9 @@
 </div>
 
 <!-- 3D logo orb — body-level so it can outlive any section's stacking context -->
-<a class="hero-orb" id="heroOrb" href="/estimate" aria-label="Estimate my project">
+<a class="hero-orb" id="heroOrb" href="/estimate" aria-label="Let's talk">
   <img src="assets/copo-logo-3d-v2.png" alt="" class="hero-orb__img" style="opacity: 1">
-    <span class="btn btn-light hero-orb__tip" style="padding: 6px 24px">Estimate my project
+    <span class="btn btn-light hero-orb__tip" style="padding: 6px 24px">Let's talk
       <span class="arrow">
         <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
@@ -284,6 +310,20 @@
     <h1 class="hero__h" style="letter-spacing: -0.02em; line-height: 0.98; font-size: clamp(42px, 5vw, 72px); max-width: 60vw; text-wrap: balance; font-weight: 600;">Everything your <br class="d-br">startup needs to <br><span class="hero-hl">build a great product</span><span class="accent">,</span> <br>in one strategic partner<span class="accent">.</span></h1>
   </div>
 
+  <!-- first question of the enquiry form; answers carry over to /estimate (plain GET, works without JS) -->
+  <form class="hero-ask" action="/estimate" method="get" aria-labelledby="heroAskH">
+    <p class="hero-ask__h" id="heroAskH">Which areas do you want to start with?</p>
+    <div class="hero-ask__chips">
+      <label class="hero-ask__chip"><input type="checkbox" name="area" value="web-conversion"><span>Website</span></label>
+      <label class="hero-ask__chip"><input type="checkbox" name="area" value="ux-ui"><span>App or product</span></label>
+      <label class="hero-ask__chip"><input type="checkbox" name="area" value="brand-identity"><span>Brand</span></label>
+      <label class="hero-ask__chip"><input type="checkbox" name="area" value="launch-marketing"><span>Social media</span></label>
+      <label class="hero-ask__chip"><input type="checkbox" name="area" value="business-events"><span>Events &amp; merch</span></label>
+      <button class="hero-ask__chip hero-ask__any" type="submit" name="area" value="any"><span>You tell me</span></button>
+    </div>
+    <button type="submit" class="btn btn-light">Let's talk <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  </form>
+
   <div class="hero__meta">
     <div>
       <p class="lead on-dark" style="font-size: 16px; font-weight: 400; opacity: 0.6">Stronger product thinking, smarter brand strategy, and user experiences designed to convert, onboard, retain, and grow.</p>
@@ -297,14 +337,6 @@
         <img src="assets/logo-ventures.png" alt="Ventures" class="trusted-logos__mark">
         <img src="assets/logo-octopus.png" alt="Octopus Energy" class="trusted-logos__mark">
       </div>
-    </div>
-    <div style="display: flex; justify-content: flex-end; align-items: flex-end; height: 100%">
-      <a href="/estimate" class="btn btn-light" style="background-color: rgba(0, 0, 0, 0.6)">
-        Estimate my project
-        <span class="arrow">
-          <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
     </div>
   </div>
 </section>
@@ -467,7 +499,7 @@
     <div class="sc-row__meta">
       <span class="sc-row__label">Websites</span>
       <h3 class="sc-row__title">Your website is a reflection of what you offer<span style="color:var(--pop)">,</span> make sure it speaks quality<span style="color:var(--pop)">.</span></h3>
-      <a href="/estimate" class="btn btn-light">Estimate my website <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="/estimate" class="btn btn-light">Elevate my website <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </article>
 
@@ -483,7 +515,7 @@
     <div class="sc-row__meta">
       <span class="sc-row__label">Brand &amp; graphics</span>
       <h3 class="sc-row__title">A brand isn't just a logo<span style="color:var(--pop)">,</span> it's what people feel every time they see you<span style="color:var(--pop)">.</span></h3>
-      <a href="/estimate" class="btn btn-light">Estimate my brand <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="/estimate" class="btn btn-light">Elevate my brand <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </article>
 
@@ -492,7 +524,7 @@
     <div class="sc-row__meta">
       <span class="sc-row__label">Full product</span>
       <h3 class="sc-row__title">It doesn't matter how great an idea is<span style="color:var(--pop)">,</span> it's good execution that counts<span style="color:var(--pop)">.</span></h3>
-      <a href="/estimate" class="btn btn-light">Estimate my full product <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="/estimate" class="btn btn-light">Build my product <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </article>
 
@@ -507,7 +539,7 @@
     <div class="sc-row__meta">
       <span class="sc-row__label">Events &amp; merch</span>
       <h3 class="sc-row__title">Being great isn't enough<span style="color:var(--pop)">,</span> people need to see it<span style="color:var(--pop)">.</span></h3>
-      <a href="/estimate" class="btn btn-light">Estimate my event <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="/estimate" class="btn btn-light">Plan my event <span class="arrow"><svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </article>
 

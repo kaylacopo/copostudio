@@ -1,4 +1,4 @@
-/* Copo Studio — "Request a project estimate" funnel (/estimate).
+/* Copo Studio — "Let's talk" enquiry form (/estimate).
  *
  * One question per screen, always inside the viewport. Each question is a
  * <section class="ef__q"> in estimate.html:
@@ -20,7 +20,7 @@
   var ACCESS_KEY = "038e131f-d724-48ee-a57b-deb4f84c7c45"; // same key as js/contact.js
   var ENDPOINT = "https://api.web3forms.com/submit";
   var CONTACT_EMAIL = "kaylapiscopo@gmail.com";
-  var STORE_KEY = "copo-estimate-v2";
+  var STORE_KEY = "copo-enquiry-v3";
   var MIN_FILL_MS = 4000; // faster than this is a bot
 
   var DATA = window.COPO_SERVICES;
@@ -38,75 +38,12 @@
   var TOTAL = screens.length;
   var startedAt = Date.now();
   var idx = 0;
-  var savedSvcs = []; // service picks survive a category being unticked for a moment
   var sending = false;
 
-  /* ---------- categories + services ---------- */
+  /* ---------- categories ---------- */
   $("estCats").innerHTML = DATA.categories.map(function (c) {
     return '<label class="ef__chip"><input type="checkbox" name="cats" value="' + c.id + '"><span>' + esc(c.title) + "</span></label>";
   }).join("");
-
-  function renderServices() {
-    var chosen = values("cats");
-    if (!chosen.length) {
-      $("estSvcs").innerHTML = '<p class="ef__empty">You didn\'t pick an area, so there\'s nothing to choose from here. Skip this, or describe what you need below.</p>';
-      return;
-    }
-    var seen = {};
-    $("estSvcs").innerHTML = chosen.map(function (cid) {
-      var list = DATA.services.filter(function (s) { return s.categories.indexOf(cid) !== -1 && !seen[s.id]; });
-      list.forEach(function (s) { seen[s.id] = true; });
-      if (!list.length) return "";
-      return '<div class="ef__group"><h3 class="ef__group-h">' + esc(CAT[cid].title) + '</h3><div class="ef__chips">' +
-        list.map(function (s) {
-          return '<label class="ef__chip"><input type="checkbox" name="svcs" value="' + esc(s.title) + '"' +
-            (savedSvcs.indexOf(s.title) !== -1 ? " checked" : "") + "><span>" + esc(s.title) + "</span></label>";
-        }).join("") + "</div></div>";
-    }).join("");
-  }
-
-  // fade the bottom of the services list while there's more to scroll
-  function updateFade() {
-    var box = $("estScroll");
-    box.classList.toggle("has-more", box.scrollHeight - box.scrollTop - box.clientHeight > 4);
-  }
-  $("estScroll").addEventListener("scroll", updateFade, { passive: true });
-  window.addEventListener("resize", updateFade);
-
-  /* ---------- team roles (step "Do you have any of these on your team?") ----------
-     Only roles that affect the chosen areas are shown; with no areas picked, all of them.
-     "Nope, just me" and "Other" are always there. */
-  var ROLES = [
-    { v: "Developer, CTO or development team", cats: ["product-strategy", "ux-ui", "web-conversion", "development"] },
-    { v: "UX/UI or product designer", cats: ["product-strategy", "ux-ui", "web-conversion", "development"] },
-    { v: "Product owner or product manager", cats: ["product-strategy", "ux-ui", "development"] },
-    { v: "Graphic or brand designer", cats: ["brand-identity", "graphic-design", "launch-marketing", "business-events"] },
-    { v: "Marketer or marketing team", cats: ["product-strategy", "web-conversion", "brand-identity", "launch-marketing", "business-events"] },
-    { v: "Copywriter or content creator", cats: ["brand-identity", "launch-marketing", "web-conversion"] },
-    { v: "Video editor or motion designer", cats: ["graphic-design", "launch-marketing"] }
-  ];
-  var JUST_ME = "Nope, just me";
-  var OTHER = "Other";
-  var savedTeam = [];
-
-  function visibleRoles() {
-    var chosen = values("cats");
-    return ROLES.filter(function (ro) {
-      return !chosen.length || ro.cats.some(function (c) { return chosen.indexOf(c) !== -1; });
-    }).map(function (ro) { return ro.v; }).concat([OTHER, JUST_ME]);
-  }
-
-  function renderTeam() {
-    var chosen = values("cats");
-    var roles = visibleRoles();
-    $("estTeam").innerHTML = roles.map(function (v) {
-      return '<label class="ef__chip"><input type="checkbox" name="team" value="' + esc(v) + '"' +
-        (savedTeam.indexOf(v) !== -1 ? " checked" : "") + "><span>" + esc(v) + "</span></label>";
-    }).join("");
-    $("estTeamHint").textContent = (chosen.length ? "Only roles that affect the areas you picked are shown. " : "") +
-      "Copo Studio can work alongside your existing team or fill the gaps.";
-    $("estTeamOtherWrap").hidden = savedTeam.indexOf(OTHER) === -1;
-  }
 
   /* ---------- links: only ask for what's relevant to the chosen areas ----------
      With no areas picked, every field shows. "Anything else?" always shows. */
@@ -145,9 +82,9 @@
 
   /* ---------- save / restore ---------- */
   function save() {
-    var state = { idx: idx, fields: { svcs: savedSvcs, team: savedTeam } };
+    var state = { idx: idx, fields: {} };
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.name === "botcheck" || el.name === "svcs" || el.name === "team") return;
+      if (!el.name || el.name === "botcheck") return;
       if (el.type === "checkbox" || el.type === "radio") {
         if (el.checked) (state.fields[el.name] = state.fields[el.name] || []).push(el.value);
       } else {
@@ -162,12 +99,10 @@
     if (!state || !state.fields) return 0;
     var f = state.fields;
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || !(el.name in f) || el.name === "svcs" || el.name === "team") return;
+      if (!el.name || !(el.name in f)) return;
       if (el.type === "checkbox" || el.type === "radio") el.checked = (f[el.name] || []).indexOf(el.value) !== -1;
       else el.value = f[el.name];
     });
-    savedSvcs = f.svcs || [];
-    savedTeam = f.team || [];
     return Math.min(Math.max(parseInt(state.idx, 10) || 0, 0), TOTAL - 1);
   }
 
@@ -194,8 +129,6 @@
       stepsSeen[n] = true;
       window.copoTrack.event("estimate_step", { step: n + 1, step_total: TOTAL });
     }
-    if (s.querySelector("#estSvcs")) { renderServices(); requestAnimationFrame(updateFade); }
-    if (s.querySelector("#estTeam")) renderTeam();
     if (s.querySelector("#estLinksBox")) renderLinks();
     screens.forEach(function (el, i) {
       el.hidden = i !== n;
@@ -243,37 +176,12 @@
   var autoTimer = null;
   form.addEventListener("change", function (e) {
     var t = e.target;
-    if (t.name === "svcs") {
-      savedSvcs = savedSvcs.filter(function (v) { return v !== t.value; });
-      if (t.checked) savedSvcs.push(t.value);
-    }
-    if (t.name === "timeline") $("estAsap").hidden = value("timeline") !== "As soon as possible";
-    if (t.name === "team") {
-      // "Nope, just me" can't sit alongside roles (Other is allowed with either)
-      if (t.checked && t.value !== OTHER) {
-        form.querySelectorAll('[name="team"]').forEach(function (i) {
-          if (i.value === OTHER) return;
-          if (t.value === JUST_ME ? i.value !== JUST_ME : i.value === JUST_ME) i.checked = false;
-        });
-      }
-      // remember picks individually, so roles hidden by an area change come back if the area does
-      var shown = values("team");
-      form.querySelectorAll('[name="team"]').forEach(function (i) {
-        savedTeam = savedTeam.filter(function (v) { return v !== i.value; });
-      });
-      savedTeam = savedTeam.concat(shown);
-      if (savedTeam.indexOf(JUST_ME) !== -1 && shown.indexOf(JUST_ME) !== -1) {
-        savedTeam = savedTeam.filter(function (v) { return v === JUST_ME || v === OTHER; });
-      }
-      $("estTeamOtherWrap").hidden = savedTeam.indexOf(OTHER) === -1;
-      if (t.value === OTHER && t.checked) $("estTeamOther").focus();
-    }
     var s = screens[idx];
     $("estSkip").hidden = s.hasAttribute("data-required") || screenAnswered(s);
     showError("");
     save();
-    // single-choice questions move on by themselves (except ASAP, so its note can be read)
-    if (t.type === "radio" && s.hasAttribute("data-auto") && !(t.name === "timeline" && t.value === "As soon as possible")) {
+    // single-choice questions move on by themselves
+    if (t.type === "radio" && s.hasAttribute("data-auto")) {
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () { if (screens[idx] === s) next(); }, 320);
     }
@@ -287,23 +195,10 @@
   /* ---------- answers for the notification ---------- */
   function answers() {
     var chosen = values("cats");
-    var svcs = savedSvcs.filter(function (title) {
-      return DATA.services.some(function (sv) {
-        return sv.title === title && sv.categories.some(function (c) { return chosen.indexOf(c) !== -1; });
-      });
-    });
     var none = "Not specified";
     return [
-      ["Engagement", value("engagement") || none],
-      ["Categories", chosen.map(function (id) { return CAT[id] ? CAT[id].title : id; }).join(", ") || none],
-      ["Services", svcs.join(", ") || "Skipped"],
-      ["Not listed", value("other") || "None"],
-      ["Project stage", value("stage") || none],
+      ["Areas", chosen.map(function (id) { return CAT[id] ? CAT[id].title : id; }).join(", ") || none],
       ["What they're building", value("goal") || none],
-      ["Existing team", savedTeam.filter(function (v) { return visibleRoles().indexOf(v) !== -1; }).map(function (v) {
-        return v === OTHER ? "Other" + (value("teamOther") ? ": " + value("teamOther") : "") : v;
-      }).join(", ") || none],
-      ["Timeline", value("timeline") || none],
       ["Website", value("website") || "None"],
       ["Figma", value("figma") || "None"],
       ["Google Drive / Docs", value("drive") || "None"],
@@ -328,13 +223,13 @@
 
     var payload = {
       access_key: ACCESS_KEY,
-      subject: (isCall ? "Discovery call request: " : "Estimate request: ") + who,
-      from_name: "Copo Studio website · Project estimate",
+      subject: (isCall ? "Call request: " : "New enquiry: ") + who,
+      from_name: "Copo Studio website · Let's talk form",
       replyto: email,
       botcheck: false,
       "Name": name || "Not given",
       "Email": email,
-      "Next step": isCall ? "Free discovery call (booking via Google Calendar)" : "Send an initial estimate by email"
+      "Next step": isCall ? "Free discovery call (booking via Google Calendar)" : "Reply by email"
     };
     answers().forEach(function (a) { payload[a[0]] = a[1]; });
     // where the lead came from (ad, search, referral), see js/tracking.js
@@ -355,7 +250,7 @@
       .then(function (r) {
         if (r.ok && r.data && r.data.success) {
           if (T) T.lead(isCall ? "call_request" : "estimate_request",
-            T.leadValue({ cats: values("cats"), engagement: value("engagement"), timeline: value("timeline") }));
+            T.leadValue({ cats: values("cats") }));
           done(name, isCall, sparse());
           return;
         }
@@ -370,7 +265,7 @@
     btn.disabled = false;
     btn.removeAttribute("aria-busy");
     $("estNextLabel").textContent = "Try again";
-    var mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project estimate request") + "&body=" + encodeURIComponent(plainText());
+    var mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project enquiry") + "&body=" + encodeURIComponent(plainText());
     $("estError").hidden = false;
     $("estError").innerHTML = "Couldn't send just now. Your answers are saved: try again, " +
       '<a href="' + mail + '">send them by email</a> or <button type="button" class="ef__copy" id="estCopy">copy them</button>.';
@@ -383,7 +278,7 @@
 
   // they skipped everything that describes the project
   function sparse() {
-    return !value("goal") && !values("cats").length && !savedSvcs.length && !value("other") &&
+    return !value("goal") && !values("cats").length &&
       !value("links") && !value("website") && !value("figma") && !value("drive") && !value("social");
   }
 
@@ -412,8 +307,8 @@
       $("estDoneP").textContent = isCall
         ? "Thanks. I'll be in touch by email to set up your free 30-minute call."
         : little
-          ? "Thanks. I'll reach out by email to learn a bit more about your project, then follow up with an initial estimate."
-          : "Thanks for the details. I'll review your answers personally and reply by email with an initial estimate and suggested next steps.";
+          ? "Thanks. I'll reach out by email to learn a bit more about your project."
+          : "Thanks for the details. I'll review your answers personally and reply by email with my thoughts and next steps.";
     }
     $("estDone").hidden = false;
     $("estDone").classList.add("is-in");
@@ -422,6 +317,13 @@
 
   /* ---------- start ---------- */
   var start = restore();
-  $("estAsap").hidden = value("timeline") !== "As soon as possible";
+  // areas already picked in the homepage hero (/estimate?area=ux-ui&area=...): go straight to the next question
+  var picked = new URLSearchParams(location.search).getAll("area");
+  if (picked.length) {
+    form.querySelectorAll('[name="cats"]').forEach(function (i) { i.checked = picked.indexOf(i.value) !== -1; });
+    if (start === 0) start = 1;
+    // drop only the area values from the address, so a refresh or Back keeps later edits (ad tags stay)
+    var u = new URL(location.href); u.searchParams.delete("area"); history.replaceState(null, "", u);
+  }
   show(start, 1);
 })();
